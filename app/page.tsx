@@ -27,127 +27,6 @@ function Divider() {
   );
 }
 
-// ─── HERO / SOBRE ─────────────────────────────────────────────────────────────
-function Hero({ onOpen, onScrollManual }: { onOpen?: () => void, onScrollManual?: () => void }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isBreaking, setIsBreaking] = useState(false);
-
-  const handleOpen = () => {
-    if (isOpen || isBreaking) return;
-    setIsBreaking(true);
-    // Sello rompe y sobre abre en 700ms
-    setTimeout(() => {
-      setIsOpen(true);
-      // Le avisamos a <Page> que el sobre ya está abierto
-      if (onOpen) onOpen(); 
-    }, 700);
-  };
-
-  return (
-    <section style={{ position: 'relative', width: '100%', height: '100vh', overflow: 'hidden', perspective: '1000px', zIndex: 10 }}>
-      <div style={{
-        position: 'absolute', inset: 0,
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-        zIndex: 0, textAlign: 'center', padding: '2rem',
-        opacity: isOpen ? 1 : 0,
-        pointerEvents: isOpen ? 'auto' : 'none',
-        transition: 'opacity 1s ease',
-      }}>
-        <p style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 13, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(139,0,0,0.65)', marginBottom: 16, fontWeight: 300 }}>
-          ¡Nos casamos!
-        </p>
-        <h1 style={{ fontFamily: 'Playfair Display, serif', fontStyle: 'italic', fontSize: 'clamp(52px, 12vw, 96px)', color: '#8b0000', margin: '0 0 16px', lineHeight: 1 }}>
-          Jaz & Kike
-        </h1>
-        <p style={{ fontFamily: 'Cormorant Garamond, serif', fontStyle: 'italic', fontSize: 22, color: '#7a706a' }}>
-          25 de Abril, 2026 <span style={{ margin: '0 8px', color: '#c9a96e' }}>|</span> 8:00 PM
-        </p>
-        
-        <div 
-          onClick={onScrollManual}
-          style={{ 
-            marginTop: 32, fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', 
-            color: 'rgba(139,0,0,0.6)', fontFamily: 'Cormorant Garamond, serif', 
-            animation: 'bounce 2s infinite', cursor: 'pointer', padding: '10px'
-          }}
-        >
-          ↓ Continúa
-        </div>
-      </div>
-
-      <div style={{
-        position: 'absolute', inset: 0,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        zIndex: 10,
-        transform: isOpen ? 'translateY(100%)' : 'translateY(0)',
-        opacity: isOpen ? 0 : 1,
-        pointerEvents: isOpen ? 'none' : 'auto',
-        transition: 'transform 1s ease, opacity 0.8s ease',
-      }}>
-        <div
-          style={{ cursor: 'pointer', transition: 'transform 0.5s ease' }}
-          onClick={handleOpen}
-          onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = 'scale(1.03)'; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = 'scale(1)'; }}
-        >
-          <div style={{ position: 'relative', background: '#fff', boxShadow: '0 20px 60px rgba(0,0,0,0.12)', borderRadius: 2, width: 'min(580px, 88vw)', height: 'min(420px, 62vw)', minHeight: 260 }}>
-            <div style={{
-              position: 'absolute', top: 0, left: 0, width: '100%', height: '52%',
-              background: '#faf7f2',
-              clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
-              transformOrigin: 'top center',
-              transform: isBreaking ? 'rotateX(180deg)' : 'rotateX(0deg)',
-              transition: 'transform 0.7s cubic-bezier(0.4,0,0.2,1)',
-              backfaceVisibility: 'hidden',
-              zIndex: 5,
-              filter: 'drop-shadow(0 3px 8px rgba(0,0,0,0.07))',
-            }} />
-
-            {!isBreaking && (
-              <div style={{ position: 'absolute', top: '48%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 30 }}>
-                <Image src="/images/sello.png" alt="Sello" width={100} height={100} style={{ objectFit: 'contain' }} priority />
-              </div>
-            )}
-
-            {isBreaking && (
-              <>
-                <div style={{ position: 'absolute', top: '48%', left: '50%', transform: 'translate(-100%, -50%)', width: 50, height: 100, zIndex: 30, overflow: 'hidden', animation: 'breakLeft 0.7s forwards' }}>
-                  <Image src="/images/sello.png" alt="" width={100} height={100} style={{ objectFit: 'cover', objectPosition: 'left' }} />
-                </div>
-                <div style={{ position: 'absolute', top: '48%', left: '50%', transform: 'translate(0, -50%)', width: 50, height: 100, zIndex: 30, overflow: 'hidden', animation: 'breakRight 0.7s forwards' }}>
-                  <Image src="/images/sello.png" alt="" width={100} height={100} style={{ objectFit: 'cover', objectPosition: 'right' }} />
-                </div>
-              </>
-            )}
-
-            <div style={{ position: 'absolute', bottom: '14%', left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 4, pointerEvents: 'none' }}>
-              <p style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 12, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#8b0000', marginBottom: 8 }}>¡Nos casamos!</p>
-              <h1 style={{ fontFamily: 'Playfair Display, serif', fontStyle: 'italic', fontSize: 'clamp(26px, 6vw, 52px)', color: '#8b0000', margin: 0, lineHeight: 1.1 }}>
-                Jazmín & Enrique
-              </h1>
-            </div>
-          </div>
-
-          {!isBreaking && (
-            <p style={{ textAlign: 'center', marginTop: 14, fontSize: 11, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(139,0,0,0.45)', fontFamily: 'Cormorant Garamond, serif', animation: 'pulse 2s infinite' }}>
-              Haz clic para abrir
-            </p>
-          )}
-        </div>
-      </div>
-
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        @keyframes breakLeft  { 0% { transform: translate(-100%,-50%) rotate(0deg);   opacity:1; } 100% { transform: translate(-170%,-60%) rotate(-30deg); opacity:0; } }
-        @keyframes breakRight { 0% { transform: translate(0,-50%)    rotate(0deg);   opacity:1; } 100% { transform: translate(70%,-60%)  rotate(30deg);  opacity:0; } }
-        @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
-        @keyframes pulse  { 0%,100%{opacity:0.45} 50%{opacity:0.9} }
-      `}</style>
-    </section>
-  );
-}
 
 // ─── CONTADOR ─────────────────────────────────────────────────────────────────
 // ─── CONTADOR ─────────────────────────────────────────────────────────────────
@@ -440,41 +319,179 @@ function ConfirmarAsistencia() {
   );
 }
 
+// ─── HERO / SOBRE ─────────────────────────────────────────────────────────────
+// Agregamos onEnvelopeClick a las propiedades que recibe
+function Hero({ onOpen, onScrollManual, onEnvelopeClick }: { onOpen?: () => void, onScrollManual?: () => void, onEnvelopeClick?: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isBreaking, setIsBreaking] = useState(false);
+
+  const handleOpen = () => {
+    if (isOpen || isBreaking) return;
+    
+    // 🎵 AQUÍ DISPARAMOS LA MÚSICA AL INSTANTE DEL CLIC 🎵
+    if (onEnvelopeClick) onEnvelopeClick(); 
+    
+    setIsBreaking(true);
+    setTimeout(() => {
+      setIsOpen(true);
+      if (onOpen) onOpen(); 
+    }, 700);
+  };
+
+  return (
+    <section style={{ position: 'relative', width: '100%', height: '100vh', overflow: 'hidden', perspective: '1000px', zIndex: 10 }}>
+      <div style={{
+        position: 'absolute', inset: 0,
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+        zIndex: 0, textAlign: 'center', padding: '2rem',
+        opacity: isOpen ? 1 : 0,
+        pointerEvents: isOpen ? 'auto' : 'none',
+        transition: 'opacity 1s ease',
+      }}>
+        <p style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 13, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(139,0,0,0.65)', marginBottom: 16, fontWeight: 300 }}>
+          ¡Nos casamos!
+        </p>
+        <h1 style={{ fontFamily: 'Playfair Display, serif', fontStyle: 'italic', fontSize: 'clamp(52px, 12vw, 96px)', color: '#8b0000', margin: '0 0 16px', lineHeight: 1 }}>
+          Jaz & Kike
+        </h1>
+        <p style={{ fontFamily: 'Cormorant Garamond, serif', fontStyle: 'italic', fontSize: 22, color: '#7a706a' }}>
+          25 de Abril, 2026 <span style={{ margin: '0 8px', color: '#c9a96e' }}>|</span> 8:00 PM
+        </p>
+        
+        <div 
+          onClick={onScrollManual}
+          style={{ 
+            marginTop: 32, fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', 
+            color: 'rgba(139,0,0,0.6)', fontFamily: 'Cormorant Garamond, serif', 
+            animation: 'bounce 2s infinite', cursor: 'pointer', padding: '10px'
+          }}
+        >
+          ↓ Continúa
+        </div>
+      </div>
+
+      <div style={{
+        position: 'absolute', inset: 0,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        zIndex: 10,
+        transform: isOpen ? 'translateY(100%)' : 'translateY(0)',
+        opacity: isOpen ? 0 : 1,
+        pointerEvents: isOpen ? 'none' : 'auto',
+        transition: 'transform 1s ease, opacity 0.8s ease',
+      }}>
+        <div
+          style={{ cursor: 'pointer', transition: 'transform 0.5s ease' }}
+          onClick={handleOpen}
+          onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = 'scale(1.03)'; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = 'scale(1)'; }}
+        >
+          <div style={{ position: 'relative', background: '#fff', boxShadow: '0 20px 60px rgba(0,0,0,0.12)', borderRadius: 2, width: 'min(580px, 88vw)', height: 'min(420px, 62vw)', minHeight: 260 }}>
+            <div style={{
+              position: 'absolute', top: 0, left: 0, width: '100%', height: '52%',
+              background: '#faf7f2',
+              clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
+              transformOrigin: 'top center',
+              transform: isBreaking ? 'rotateX(180deg)' : 'rotateX(0deg)',
+              transition: 'transform 0.7s cubic-bezier(0.4,0,0.2,1)',
+              backfaceVisibility: 'hidden',
+              zIndex: 5,
+              filter: 'drop-shadow(0 3px 8px rgba(0,0,0,0.07))',
+            }} />
+
+            {!isBreaking && (
+              <div style={{ position: 'absolute', top: '48%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 30 }}>
+                <Image src="/images/sello.png" alt="Sello" width={100} height={100} style={{ objectFit: 'contain' }} priority />
+              </div>
+            )}
+
+            {isBreaking && (
+              <>
+                <div style={{ position: 'absolute', top: '48%', left: '50%', transform: 'translate(-100%, -50%)', width: 50, height: 100, zIndex: 30, overflow: 'hidden', animation: 'breakLeft 0.7s forwards' }}>
+                  <Image src="/images/sello.png" alt="" width={100} height={100} style={{ objectFit: 'cover', objectPosition: 'left' }} />
+                </div>
+                <div style={{ position: 'absolute', top: '48%', left: '50%', transform: 'translate(0, -50%)', width: 50, height: 100, zIndex: 30, overflow: 'hidden', animation: 'breakRight 0.7s forwards' }}>
+                  <Image src="/images/sello.png" alt="" width={100} height={100} style={{ objectFit: 'cover', objectPosition: 'right' }} />
+                </div>
+              </>
+            )}
+
+            <div style={{ position: 'absolute', bottom: '14%', left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 4, pointerEvents: 'none' }}>
+              <p style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 12, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#8b0000', marginBottom: 8 }}>¡Nos casamos!</p>
+              <h1 style={{ fontFamily: 'Playfair Display, serif', fontStyle: 'italic', fontSize: 'clamp(26px, 6vw, 52px)', color: '#8b0000', margin: 0, lineHeight: 1.1 }}>
+                Jazmín & Enrique
+              </h1>
+            </div>
+          </div>
+
+          {!isBreaking && (
+            <p style={{ textAlign: 'center', marginTop: 14, fontSize: 11, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(139,0,0,0.45)', fontFamily: 'Cormorant Garamond, serif', animation: 'pulse 2s infinite' }}>
+              Haz clic para abrir
+            </p>
+          )}
+        </div>
+      </div>
+
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        @keyframes breakLeft  { 0% { transform: translate(-100%,-50%) rotate(0deg);   opacity:1; } 100% { transform: translate(-170%,-60%) rotate(-30deg); opacity:0; } }
+        @keyframes breakRight { 0% { transform: translate(0,-50%)    rotate(0deg);   opacity:1; } 100% { transform: translate(70%,-60%)  rotate(30deg);  opacity:0; } }
+        @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+        @keyframes pulse  { 0%,100%{opacity:0.45} 50%{opacity:0.9} }
+      `}</style>
+    </section>
+  );
+}
+
 // ─── PAGE ─────────────────────────────────────────────────────────────────────
 export default function Page() {
   const detallesRef = useRef<HTMLDivElement>(null);
-  // Estado para controlar si la invitación está "abierta" y permitir el scroll
+  
+  // 1. Creamos la referencia para el audio
+  const audioRef = useRef<HTMLAudioElement>(null);
+  
   const [isOpened, setIsOpened] = useState(false);
 
-  // Función para el autoscroll (espera 1.5 segundos para que lean los nombres)
+  // 2. Función para reproducir el audio de forma segura
+  const playAudio = () => {
+    if (audioRef.current) {
+      // El catch evita que la consola se llene de errores si un navegador muy estricto lo bloquea
+      audioRef.current.play().catch(error => console.log("Audio bloqueado:", error));
+    }
+  };
+
   const handleAutoScroll = () => {
-    // 1. Liberamos el scroll de la página al abrir
     setIsOpened(true); 
-    // 2. Ejecutamos el scroll suave automático
     setTimeout(() => {
       detallesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 1500);
   };
 
-  // Función para bajar al instante si le dan clic a "Continúa"
   const handleManualScroll = () => {
-    setIsOpened(true); // Liberamos scroll por si acaso
+    setIsOpened(true);
+    playAudio(); // Por si bajan manual sin haber abierto el sobre
     detallesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <main style={{ 
       position: 'relative',
-      // CRÍTICO: Si no está abierta, mide la pantalla y oculta lo de abajo.
       height: isOpened ? 'auto' : '100vh', 
       overflow: isOpened ? 'visible' : 'hidden',
     }}>
-      {/* El fondo de pétalos ahora es fijo para toda la página */}
       <PetalsBg />
       
-      <Hero onOpen={handleAutoScroll} onScrollManual={handleManualScroll} />
+      {/* 3. Etiqueta HTML de audio oculta con loop (para que se repita) */}
+      <audio ref={audioRef} src="/audio/cancion.mp3" loop preload="auto" />
       
-      {/* Enganchamos la referencia aquí. Todo es normal y fluido. */}
+      {/* 4. Pasamos la función playAudio a onEnvelopeClick */}
+      <Hero 
+        onOpen={handleAutoScroll} 
+        onScrollManual={handleManualScroll} 
+        onEnvelopeClick={playAudio} 
+      />
+      
       <div ref={detallesRef}>
         <Contador />
         <NuestraHistoria />
